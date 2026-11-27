@@ -1,3 +1,7 @@
+> **learning-loop is retired and no longer maintained.** its successor is brain, by omit: https://github.com/omit-nz/brain
+>
+> brain is early. it searches and captures notes and imports a learning-loop vault. it does not yet have learning-loop's hooks, reflect or dream. your vault is plain markdown and stays yours.
+
 # learning-loop
 
 A context engineering plugin for Claude Code. It teaches Claude how to work with what you know.
