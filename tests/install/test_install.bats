@@ -432,3 +432,18 @@ EOF
   "
   [[ "$output" == *"PICKED:fnm-new"* ]]
 }
+
+@test "deprecated: main points to brain and runs no install step" {
+  # A child shell: install.sh sets -u, which would stop bats from reporting a failure here.
+  run bash -c '
+    source "$1"
+    for step in init_log_state preamble detect_platform detect_proxy ensure_node ensure_local_bin_path \
+      ensure_claude_code add_marketplaces install_plugins setup_codex print_next_steps; do
+      eval "$step() { echo \"STEP $step\"; }"
+    done
+    main
+  ' _ "${BATS_TEST_DIRNAME}/../../install.sh"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"https://github.com/omit-nz/brain"* ]]
+  [[ "$output" != *"STEP "* ]]
+}

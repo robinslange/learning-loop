@@ -1,6 +1,6 @@
-> **learning-loop is retired and no longer maintained.** its successor is brain, by omit: https://github.com/omit-nz/brain
+> **learning-loop is deprecated and no longer maintained.** its successor is brain, by omit: https://github.com/omit-nz/brain
 >
-> brain is early. it searches and captures notes and imports a learning-loop vault. it does not yet have learning-loop's hooks, reflect or dream. your vault is plain markdown and stays yours.
+> brain is early. it searches and captures notes, imports a learning-loop vault, and starts a Claude Code session with the notes due for review. it has no reflect or dream. your vault is plain markdown and stays yours.
 
 # learning-loop
 
@@ -16,39 +16,7 @@ The outcome is a vault that gets sharper, not heavier. Two layers wire the disci
 
 ## Install
 
-One command:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/robinslange/learning-loop/main/install.sh | bash
-```
-
-This takes ~3 minutes. It will:
-
-1. Check your platform. This script is bash, so it covers macOS arm64, Linux x86_64, and WSL x86_64. Native Windows x64 is supported too — it has a prebuilt binary and `.cmd` shims — but install it via [Manual install](#manual-install) below. Other platforms need a [source build](guide/cross-platform.md).
-2. Ensure Node.js 22+ is available, using your existing version manager if present (nvm, fnm, volta, asdf, mise, n, brew). If none, offers fnm.
-3. Add `~/.local/bin` to PATH (with a versioned marker in your shell rc, so it's safe to re-run)
-4. Install Claude Code if missing
-5. Add the [superpowers-marketplace](https://github.com/obra/superpowers-marketplace) and [learning-loop marketplace](https://github.com/robinslange/learning-loop)
-6. Install both `episodic-memory` and `learning-loop` plugins
-
-To inspect first: `curl -fsSL https://raw.githubusercontent.com/robinslange/learning-loop/main/install.sh | less`
-
-After it finishes, open Claude Code and run `/learning-loop:init` to configure your vault.
-
-### Manual install
-
-If you'd rather do it yourself or you're on a platform the script doesn't support:
-
-```bash
-# 1. Install Claude Code: https://docs.anthropic.com/en/docs/claude-code
-# 2. Add marketplaces:
-claude plugin marketplace add obra/superpowers-marketplace
-claude plugin marketplace add robinslange/learning-loop
-# 3. Install plugins:
-claude plugin install episodic-memory@superpowers-marketplace
-claude plugin install learning-loop@learning-loop-marketplace
-# 4. Restart Claude Code, then run /learning-loop:init
-```
+Do not install learning-loop. Install [brain](https://github.com/omit-nz/brain) instead. `install.sh` now stops with the same message.
 
 ## Dependencies
 

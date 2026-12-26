@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## Unreleased
 
+### Deprecated
+
+- **learning-loop is deprecated; use [brain](https://github.com/omit-nz/brain).** `install.sh` installs nothing and says so. Existing installs keep working and get no more changes.
+
 ### Changed
 
 - **The JIT injection is back to one body slot and four pointers.** v2.1.0 moved to two bodies and three pointers with a pre-registered criterion: revert if the used-note rate does not move. It did not. Main-session telemetry, joined to `/reflect` note-usage and vault edits, shape-guarded per layout, sessions with usage only:
