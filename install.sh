@@ -585,7 +585,14 @@ EOF
   echo
 }
 
+deprecated() {
+  echo "learning-loop is deprecated and nothing was installed."
+  echo "Install brain instead: https://github.com/omit-nz/brain"
+}
+
 main() {
+  deprecated
+  return 1
   init_log_state
   preamble
   detect_platform
